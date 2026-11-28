@@ -8,26 +8,29 @@ android {
         applicationId 'com.mido.sakina'
         minSdk 23
         targetSdk 34
-        versionCode 5
-        versionName '1.4'
+        versionCode 6
+        versionName '2.0'
     }
 
     signingConfigs {
-        fixed {
-            storeFile file('../keystore/sakina.jks')
-            storePassword 'REDACTED'
-            keyAlias 'sakina'
-            keyPassword 'REDACTED'
+        release {
+            // Signing values come from the build environment only (GitHub Actions secrets).
+            def ks = System.getenv('SIGN_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('SIGN_PASSWORD')
+                keyAlias 'release'
+                keyPassword System.getenv('SIGN_PASSWORD')
+            }
         }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.fixed
-        }
-        debug {
-            signingConfig signingConfigs.fixed
+            if (System.getenv('SIGN_KEYSTORE')) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
