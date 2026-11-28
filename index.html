@@ -77,6 +77,11 @@
 <section class="pg" id="tv">
  <div class="bar2"><button class="ib" onclick="back()">›</button><b>قنوات القرآن</b></div>
  <div class="card"><div class="ftitle">📺 بث مباشر — بيتشغّل جوه التطبيق</div>
+  <div id="tvbox" class="tvbox" hidden>
+   <div class="tvhead"><b id="tvt"></b><button class="tvx" onclick="closeTV()">✕</button></div>
+   <video id="tvvid" playsinline controls preload="none"></video>
+   <div id="tvmsg" class="tvmsg"></div>
+  </div>
   <div id="tvlist" class="tvlist"></div>
   <small class="mut" id="tvnote">قنوات عامة مفتوحة. لو مش شغالة عندك جرّب تاني بعد شوية.</small>
  </div>
@@ -141,6 +146,7 @@
  <span class="eq"><i></i><i></i><i></i></span>
  <div class="rmeta"><b id="rpn"></b><small id="rps"></small></div>
  <button class="rbtn" id="rpt" onclick="rToggle()">⏸</button>
+ <button class="rbtn n" id="rnat" onclick="nativeRadio()" style="display:none;font-size:12px;width:auto;padding:0 10px">المشغّل الداخلي</button>
  <a class="rbtn x" id="rpx" href="#" target="_blank" rel="noopener" aria-label="فتح البث في المتصفح">↗</a>
  <button class="rbtn x" onclick="stopR()" aria-label="إيقاف">✕</button>
 </div>
@@ -152,7 +158,8 @@
  <button data-t="azkar" onclick="tabGo('azkar')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>الأذكار</button>
 </nav></div>
 </div>
-<script src="app.js?v=5"></script>
+<script src="hls.min.js"></script>
+<script src="app.js?v=6"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {

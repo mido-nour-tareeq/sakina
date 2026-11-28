@@ -128,3 +128,25 @@
 #nt .tvname small{display:block;font-weight:400;font-size:11.5px;color:#8d8f84;margin-top:2px}
 #nt .tvplay{width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
 #nt .grid .tile:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row;justify-content:center;gap:10px;padding:14px 10px}
+
+/* ===== mushaf view ===== */
+@font-face{font-family:'AmiriQuran';src:url('amiri-quran.woff2') format('woff2');font-display:swap;font-weight:400}
+#nt .mpage,#nt #qtext{font-family:'AmiriQuran','Traditional Arabic','Noto Naskh Arabic',serif}
+#nt .mushaf{background:#fffdf5;border:1px solid #d9c9a3;border-radius:14px;padding:14px 16px 8px;box-shadow:inset 0 0 0 4px #fffdf5,inset 0 0 0 6px #e6d7b6}
+#nt #qtext{font-size:30px;line-height:2.15;text-align:justify;text-align-last:center;color:#1c2a23;word-spacing:.06em}
+#nt #qtext .ay{cursor:pointer}
+#nt #qtext .ay.sel{background:#f4e9c8;border-radius:6px}
+#nt .shdr{display:flex;align-items:center;gap:8px;margin:14px 0 10px;color:#0f4a37}
+#nt .shdr span{font-family:'AmiriQuran',serif;font-size:21px;font-weight:400;white-space:nowrap}
+#nt .shdr i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9b784,transparent)}
+#nt .bsm{font-family:'AmiriQuran',serif;text-align:center;font-size:23px;color:#0f4a37;margin:2px 0 10px}
+#nt .send{height:1px;background:#e8dcc0;margin:14px 0}
+#nt .an{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;margin:0 .18em;border:1px solid #c8ab63;border-radius:50%;font-family:'AmiriQuran',serif;font-size:.44em;color:#8a6d2a;vertical-align:middle;background:#fdf8ea}
+#nt .mpfoot{text-align:center;color:#8a7a55;font-size:12.5px;margin-top:8px}
+
+/* ===== tv player box ===== */
+#nt .tvbox{margin-top:10px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b1a14}
+#nt .tvhead{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;color:#f0e6cc;font-size:13.5px}
+#nt .tvx{background:none;border:0;color:#f0e6cc;font-size:16px;padding:2px 6px}
+#nt #tvvid{width:100%;display:block;background:#000;max-height:52vh}
+#nt .tvmsg{padding:6px 12px 10px;color:#e8d9a8;font-size:12.5px;min-height:16px}
