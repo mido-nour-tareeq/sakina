@@ -14,6 +14,14 @@
 </head>
 <body>
 <div id="nt" dir="rtl">
+<div id="splash" aria-hidden="true">
+ <div class="spin">
+  <svg class="spsvg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width=".8" opacity=".28"/><path d="M63 30a22 22 0 1 0 0 40 26 26 0 1 1 0-40z" fill="currentColor" opacity=".9"/></svg>
+  <div class="spt">صلِّ على النبي</div>
+  <div class="sps">اللهم صلِّ وسلِّم على نبينا محمد</div>
+  <div class="spbar"><i></i></div>
+ </div>
+</div>
 <main>
 <div class="topnav"><button data-t="home" class="on" onclick="tabGo('home')">الرئيسية</button><button data-t="quran" onclick="tabGo('quran')">المصحف</button><button data-t="hadith" onclick="tabGo('hadith')">الحديث</button><button data-t="azkar" onclick="tabGo('azkar')">الأذكار</button></div>
 <section class="pg on" id="home">
@@ -57,9 +65,13 @@
 
 <section class="pg" id="radio">
  <div class="bar2"><button class="ib" onclick="back()">›</button><b>إذاعات القرآن</b></div>
- <input id="rs" placeholder="ابحث عن قارئ…" oninput="renderR()">
+ <div class="card feat">
+  <div class="ftitle">🔴 بث مباشر شغال جوه التطبيق</div>
+  <div class="frow" id="rf"></div>
+ </div>
+ <input id="rs" placeholder="ابحث عن قارئ أو إذاعة…" oninput="renderR()">
  <div class="list" id="ritems"></div>
- <small class="mut">بث مباشر من mp3quran.net، بيفتح في صفحة جديدة. يحتاج إنترنت.</small>
+ <small class="mut">بث مباشر من mp3quran.net. اضغط على أي إذاعة تسمعها جوه التطبيق من غير ما تسيب الصفحة. يحتاج إنترنت.</small>
 </section>
 
 <section class="pg" id="hadith">
@@ -117,6 +129,12 @@
  <div class="card warn"><b>⚠️ مهم تعرفه</b><small class="mut">التذكير والأذان بيشتغلوا طول ما الصفحة مفتوحة في كروم والشاشة صاحية. لو قفلت الصفحة أو الشاشة بيوقفوا. لو عايز تنبيه والموبايل مقفول استخدم منبه الموبايل.</small></div>
 </section>
 </main>
+<div id="rplay" aria-live="polite">
+ <span class="eq"><i></i><i></i><i></i></span>
+ <div class="rmeta"><b id="rpn"></b><small id="rps"></small></div>
+ <button class="rbtn" id="rpt" onclick="rToggle()">⏸</button>
+ <button class="rbtn x" onclick="stopR()" aria-label="إيقاف">✕</button>
+</div>
 <div class="dock">
 <nav>
  <button data-t="home" class="on" onclick="tabGo('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
@@ -132,6 +150,12 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+<script>
+(function(){
+ var sp=document.getElementById('splash');
+ if(sp){setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},600)},2400)}
+})();
 </script>
 </body>
 </html>
