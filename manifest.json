@@ -1,0 +1,33 @@
+{
+  "name": "سكينة — قرآن وحديث وأذكار",
+  "short_name": "سكينة",
+  "description": "المصحف، الحديث، الأذكار، مواقيت الصلاة والأذان، وبث القرآن المباشر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f0e1",
+  "theme_color": "#f6f0e1",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

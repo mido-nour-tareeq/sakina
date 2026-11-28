@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سكينة — قرآن وحديث وأذكار وأذان</title>
+<meta name="description" content="سكينة: المصحف، الحديث، الأذكار، مواقيت الصلاة والأذان، بث القرآن المباشر.">
+<meta name="theme-color" content="#f6f0e1">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<style>html,body{margin:0;padding:0;background:#f6f0e1;color:#23312b;min-height:100%}</style>
+</head>
+<body>
+<div id="nt" dir="rtl">
+<main>
+<div class="topnav"><button data-t="home" class="on" onclick="tabGo('home')">الرئيسية</button><button data-t="quran" onclick="tabGo('quran')">المصحف</button><button data-t="hadith" onclick="tabGo('hadith')">الحديث</button><button data-t="azkar" onclick="tabGo('azkar')">الأذكار</button></div>
+<section class="pg on" id="home">
+ <div class="hhead"><div><h1>السلام عليكم</h1><small id="hijri"></small></div><div class="mark">س</div></div>
+ <div class="card green" id="hcont"></div>
+ <div class="card" id="hayah"></div>
+ <div class="card" id="hhad"></div>
+ <div class="card pr" onclick="go('times')"><div class="lbl"><span>🕌 المواقيت (القاهرة)</span><small>الأذان ›</small></div><div id="hnextp" class="nx"></div><div id="hleft" class="big"></div></div>
+ <div class="grid">
+  <button class="tile" onclick="go('remind')"><i>🔔</i>تذكير الصلاة على النبي</button>
+  <button class="tile" onclick="go('listen')"><i>🎧</i>استماع بأصوات القراء</button>
+  <button class="tile" onclick="go('radio')"><i>📻</i>إذاعات القرآن</button>
+  <button class="tile" onclick="go('times')"><i>🕋</i>الأذان</button>
+ </div>
+ <div class="card share"><b>شارك التطبيق مع أهلك وصحابك 🤍</b><a class="gold" href="https://wa.me/?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%83%D9%8A%D9%86%D8%A9%3A%20%D9%82%D8%B1%D8%A2%D9%86%20%D9%88%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%88%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D9%88%D8%A3%D8%B0%D8%A7%D9%86%20https%3A%2F%2Fmido-nour-tareeq.github.io%2Fsakina%2F" target="_blank" rel="noopener">إرسال على واتساب</a></div>
+ <small class="mut cred">النصوص: المصحف من tanzil.net · التفسير الميسر من مجمع الملك فهد · الأحاديث من HadeethEnc.com · الأذكار من حصن المسلم (hisnmuslim.com) · الصوت من mp3quran.net · الأذان: ويكيميديا كومنز وarchive.org.</small>
+</section>
+
+<section class="pg" id="quran">
+ <h2 class="ph">المصحف</h2>
+ <input id="qs" placeholder="ابحث عن سورة…" oninput="renderQ()">
+ <div class="list" id="qitems"></div>
+</section>
+
+<section class="pg" id="qread">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b id="qtitle"></b><span class="fsb"><button class="ib" onclick="fs(-2)">أ-</button><span id="qfs" class="mut"></span><button class="ib" onclick="fs(2)">أ+</button></span></div>
+ <div class="banner"><span id="qbanner"></span></div>
+ <div id="qbsm" class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+ <div class="mushaf" id="qm"><div id="qtext"></div><div id="sheet"></div></div>
+ <div class="row c"><button class="ghost" onclick="pg(-1)">‹ السابق</button><span id="qpg" class="mut"></span><button class="ghost" onclick="pg(1)">التالي ›</button></div>
+ <small class="mut c">اضغط على أي آية تظهر لك تفسيرها (التفسير الميسر).</small>
+</section>
+
+<section class="pg" id="listen">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>استماع بأصوات القراء</b></div>
+ <div class="card"><b>اختر القارئ</b><div id="recs" class="chips"></div><div id="rcur" class="mut"></div></div>
+ <input id="ls" placeholder="ابحث عن سورة…" oninput="renderL()">
+ <div class="list" id="litems"></div>
+ <small class="mut">تسجيلات حقيقية من mp3quran.net. بتفتح في صفحة جديدة وتشتغل مباشرة، وارجع بزر الرجوع.</small>
+</section>
+
+<section class="pg" id="radio">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>إذاعات القرآن</b></div>
+ <input id="rs" placeholder="ابحث عن قارئ…" oninput="renderR()">
+ <div class="list" id="ritems"></div>
+ <small class="mut">بث مباشر من mp3quran.net، بيفتح في صفحة جديدة. يحتاج إنترنت.</small>
+</section>
+
+<section class="pg" id="hadith">
+ <h2 class="ph">الحديث</h2>
+ <input id="hs" placeholder="ابحث في الأحاديث…" oninput="hsearch()">
+ <div class="list" id="hcats"></div><div id="hres"></div>
+ <small class="mut">الأحاديث والأحكام والتخريج والشرح من موسوعة HadeethEnc.com (إسلام هاوس). المتاح هنا مجموعة مختارة وليس الموسوعة كلها.</small>
+</section>
+<section class="pg" id="hlist">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b id="hltitle"></b></div>
+ <div id="hitems"></div>
+</section>
+<section class="pg" id="hview">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>الحديث</b></div>
+ <div id="hvbody"></div>
+</section>
+
+<section class="pg" id="azkar">
+ <h2 class="ph">الأذكار</h2>
+ <div class="list" id="azcats"></div>
+ <small class="mut">الأذكار من حصن المسلم (hisnmuslim.com). العدّاد بيتصفّر لما تقفل الصفحة.</small>
+</section>
+<section class="pg" id="azread">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b id="artitle"></b><span id="arpos" class="mut"></span></div>
+ <div class="seg" id="arseg"></div>
+ <div class="card"><div class="ar" id="artext"></div><small id="arrep" class="mut c"></small></div>
+ <div class="tasw"><button id="tas" class="tas" onclick="tas()"><span class="tin"><b id="tasn"></b><small id="tasl"></small></span></button></div>
+ <div class="row c"><button class="ghost" onclick="anext(-1)">‹ السابق</button><button class="ghost" onclick="areset()">↺ إعادة</button><button class="ghost" onclick="anext(1)">التالي ›</button></div>
+</section>
+
+<section class="pg" id="times">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>المواقيت والأذان</b></div>
+ <div class="card"><div id="hijri2" class="mut"></div><div id="nextp" class="nx"></div><div id="left" class="big"></div></div>
+ <div class="card" id="ptlist"></div>
+ <div class="card"><h3>🕌 أذان الحرمين (تسجيلات حقيقية)</h3><p class="mut">اسمع واختار صوت التنبيه وقت الصلاة.</p>
+ <div id="adlist"></div><audio id="adp" controls preload="none" style="width:100%;margin-top:10px"></audio><small id="adcred" class="mut"></small></div>
+ <small class="mut">حساب الهيئة المصرية العامة للمساحة (فجر 19.5° / عشاء 17.5°). قد تختلف دقيقة أو دقيقتين، اتبع مسجدك.</small>
+</section>
+
+<section class="pg" id="remind">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>التذكير والأذان</b></div>
+ <div class="card"><h3>🔔 تذكير بالصلاة على النبي والاستغفار</h3>
+  <p class="mut">اضغط تشغيل وسيبه مفتوح. كل فترة هتسمع صوت وتظهر رسالة.</p>
+  <div class="row" style="margin:10px 0"><button class="gold" id="rtog" onclick="toggleRem()">▶ تشغيل التذكير</button><button class="ghost" onclick="testRem()">🔊 جرّب الصوت</button></div>
+  <div id="rnext" class="big">متوقف</div>
+  <label class="lab">كل كام دقيقة؟</label>
+  <div class="row" id="rint"><button class="ghost" onclick="setInt(15)">١٥</button><button class="ghost on" onclick="setInt(30)">٣٠</button><button class="ghost" onclick="setInt(60)">٦٠</button></div>
+  <label class="lab">الصوت</label>
+  <input type="range" id="vol" min="0.2" max="1" step="0.1" value="1" style="padding:0">
+ </div>
+ <div class="card"><h3>🕌 تنبيه الأذان</h3>
+  <p class="mut">وقت كل صلاة هيشتغل الأذان المختار وإنت فاتح الصفحة.</p>
+  <div class="row"><button class="ghost on" id="atog" onclick="toggleAdhan()">التنبيه شغال ✅</button><button class="ghost" id="wl" onclick="toggleWake()">📱 خلي الشاشة صاحية</button></div>
+ </div>
+ <div class="card warn"><b>⚠️ مهم تعرفه</b><small class="mut">التذكير والأذان بيشتغلوا طول ما الصفحة مفتوحة في كروم والشاشة صاحية. لو قفلت الصفحة أو الشاشة بيوقفوا. لو عايز تنبيه والموبايل مقفول استخدم منبه الموبايل.</small></div>
+</section>
+</main>
+<div class="dock">
+<nav>
+ <button data-t="home" class="on" onclick="tabGo('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+ <button data-t="quran" onclick="tabGo('quran')"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.500 12 6zM12 6v13"/></svg>المصحف</button>
+ <button data-t="hadith" onclick="tabGo('hadith')"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>الحديث</button>
+ <button data-t="azkar" onclick="tabGo('azkar')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>الأذكار</button>
+</nav></div>
+</div>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
