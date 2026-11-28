@@ -34,7 +34,7 @@
   <button class="tile" onclick="go('remind')"><i>🔔</i>تذكير الصلاة على النبي</button>
   <button class="tile" onclick="go('listen')"><i>🎧</i>استماع بأصوات القراء</button>
   <button class="tile" onclick="go('radio')"><i>📻</i>إذاعات القرآن</button>
-  <button class="tile" onclick="go('times')"><i>🕋</i>الأذان</button>
+  <button class="tile" onclick="go('tv')"><i>📺</i>قنوات القرآن</button><button class="tile" onclick="go('times')"><i>🕋</i>الأذان</button>
  </div>
  <div class="card share"><b>شارك التطبيق مع أهلك وصحابك 🤍</b><a class="gold" href="https://wa.me/?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%83%D9%8A%D9%86%D8%A9%3A%20%D9%82%D8%B1%D8%A2%D9%86%20%D9%88%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%88%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D9%88%D8%A3%D8%B0%D8%A7%D9%86%20https%3A%2F%2Fmido-nour-tareeq.github.io%2Fsakina%2F" target="_blank" rel="noopener">إرسال على واتساب</a></div>
  <small class="mut cred">النصوص: المصحف من tanzil.net · التفسير الميسر من مجمع الملك فهد · الأحاديث من HadeethEnc.com · الأذكار من حصن المسلم (hisnmuslim.com) · الصوت من mp3quran.net · الأذان: ويكيميديا كومنز وarchive.org.</small>
@@ -74,6 +74,14 @@
  <small class="mut">بث مباشر من mp3quran.net. اضغط على أي إذاعة تسمعها جوه التطبيق من غير ما تسيب الصفحة. يحتاج إنترنت.</small>
 </section>
 
+<section class="pg" id="tv">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>قنوات القرآن</b></div>
+ <div class="card"><div class="ftitle">📺 بث مباشر — بيتشغّل جوه التطبيق</div>
+  <div id="tvlist" class="tvlist"></div>
+  <small class="mut" id="tvnote">قنوات عامة مفتوحة. لو مش شغالة عندك جرّب تاني بعد شوية.</small>
+ </div>
+ <small class="mut">قناة القرآن الكريم المصرية لسه بندور على بث عام موثوق ليها، مش هنجيب حاجة مش متأكدين منها.</small>
+</section>
 <section class="pg" id="hadith">
  <h2 class="ph">الحديث</h2>
  <input id="hs" placeholder="ابحث في الأحاديث…" oninput="hsearch()">
@@ -144,7 +152,7 @@
  <button data-t="azkar" onclick="tabGo('azkar')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>الأذكار</button>
 </nav></div>
 </div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {

@@ -119,3 +119,11 @@
 #rplay .eq i:nth-child(2){height:100%;animation-delay:.2s}
 #rplay .eq i:nth-child(3){height:45%;animation-delay:.4s}
 @keyframes eqb{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+#nt .tvlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#nt .tvbtn{display:flex;align-items:center;gap:10px;background:#f6f0e1;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;text-align:right;color:var(--ink)}
+#nt .tvbtn:active{transform:scale(.985)}
+#nt .tvico{font-size:20px}
+#nt .tvname{flex:1;font-weight:700;font-size:14.5px}
+#nt .tvname small{display:block;font-weight:400;font-size:11.5px;color:#8d8f84;margin-top:2px}
+#nt .tvplay{width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}

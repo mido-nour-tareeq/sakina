@@ -34,7 +34,7 @@ jobs:
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1
-          name: سكينة 1.1 (أذان تلقائي)
-          body: نسخة أندرويد مع أذان تلقائي في مواقيت القاهرة.
+          tag_name: v1.2
+          name: سكينة 1.2 (قنوات القرآن + إذاعات)
+          body: نسخة أندرويد مع أذان تلقائي، إذاعات القرآن الرسمية (مصر والسعودية)، وقنوات القرآن المباشرة.
           files: sakina.apk

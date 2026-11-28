@@ -30,11 +30,30 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        // Quran radio stations from RadioJar redirect to plain http audio nodes,
+        // which the WebView blocks by default on an https page.
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new Bridge(), "SakinaNative");
         setContentView(web);
         web.loadUrl("https://mido-nour-tareeq.github.io/sakina/");
 
         AdhanScheduler.refresh(this);
+    }
+
+    public class Bridge {
+        @android.webkit.JavascriptInterface
+        public boolean isNative() {
+            return true;
+        }
+
+        @android.webkit.JavascriptInterface
+        public void openStream(String url, String title) {
+            android.content.Intent i = new android.content.Intent(MainActivity.this, PlayerActivity.class);
+            i.putExtra("url", url);
+            i.putExtra("title", title);
+            startActivity(i);
+        }
     }
 
     @Override
