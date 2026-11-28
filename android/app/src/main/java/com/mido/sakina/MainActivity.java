@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
-        web.loadUrl("https://mido-nour-tareeq.github.io/sakina/");
+        web.loadUrl("https://mido-nour-tareeq.github.io/sakina/?app=1.4");
 
         AdhanScheduler.refresh(this);
     }
