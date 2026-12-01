@@ -256,3 +256,4 @@ html,body{background:#000!important;color:#f3f3f3}
 #nt #vplayer{margin-bottom:14px}
 #nt .vh2{margin:34px 0 4px;font-size:22px;font-weight:800;color:#000;background:#fff;border-radius:14px;padding:10px 16px;text-align:center}
 #nt .vnote{color:#aaa;font-size:13px;line-height:1.8;margin:6px 4px 12px}#nt .vownc{background:#0d0d0d;border:1px solid #333;border-radius:16px;padding:12px;margin-bottom:12px}#nt .vownc b{display:block;margin-bottom:8px;color:#fff}#nt .vownc video{width:100%;border-radius:12px;background:#000}#nt .vownc small{display:block;margin-top:8px;color:#aaa}
+#nt .vownc{box-sizing:border-box;max-width:100%;overflow:hidden}#nt .vownc video{display:block;width:100%!important;max-width:100%;height:auto;aspect-ratio:16/9}
