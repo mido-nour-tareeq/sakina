@@ -34,7 +34,7 @@
   <button class="tile" onclick="go('remind')"><i>🔔</i>تذكير الصلاة على النبي</button>
   <button class="tile" onclick="go('listen')"><i>🎧</i>استماع بأصوات القراء</button>
   <button class="tile" onclick="go('radio')"><i>📻</i>إذاعات القرآن</button>
-  <button class="tile" onclick="go('tv')"><i>📺</i>قنوات القرآن</button><button class="tile" onclick="go('times')"><i>🕋</i>الأذان</button>
+  <button class="tile" onclick="go('tv')"><i>📺</i>قنوات القرآن</button><button class="tile" onclick="go('videos')"><i>🎬</i>فيديوهات المشايخ</button><button class="tile" onclick="go('times')"><i>🕋</i>الأذان</button>
  </div>
  <div class="card share"><b>شارك التطبيق مع أهلك وصحابك 🤍</b><a class="gold" href="https://wa.me/?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B3%D9%83%D9%8A%D9%86%D8%A9%3A%20%D9%82%D8%B1%D8%A2%D9%86%20%D9%88%D8%AD%D8%AF%D9%8A%D8%AB%20%D9%88%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%D9%88%D8%A3%D8%B0%D8%A7%D9%86%20https%3A%2F%2Fmido-nour-tareeq.github.io%2Fsakina%2F" target="_blank" rel="noopener">إرسال على واتساب</a></div>
  <small class="mut cred">النصوص: المصحف من tanzil.net · التفسير الميسر من مجمع الملك فهد · الأحاديث من HadeethEnc.com · الأذكار من حصن المسلم (hisnmuslim.com) · الصوت من mp3quran.net · الأذان: ويكيميديا كومنز وarchive.org.</small>
@@ -141,6 +141,12 @@
  </div>
  <div class="card warn"><b>⚠️ مهم تعرفه</b><small class="mut">التذكير والأذان بيشتغلوا طول ما الصفحة مفتوحة في كروم والشاشة صاحية. لو قفلت الصفحة أو الشاشة بيوقفوا. لو عايز تنبيه والموبايل مقفول استخدم منبه الموبايل.</small></div>
 </section>
+<section class="pg" id="videos">
+ <div class="bar2"><button class="ib" onclick="back()">›</button><b>فيديوهات</b></div>
+ <div id="vplayer" style="display:none"></div>
+ <div id="vlist"></div>
+ <small class="mut">الفيديوهات من قنوات يوتيوب الرسمية للمشايخ، وبتشتغل جوا التطبيق. تحتاج إنترنت.</small>
+</section>
 </main>
 <div id="rplay" aria-live="polite">
  <span class="eq"><i></i><i></i><i></i></span>
@@ -160,6 +166,7 @@
 </div>
 <script src="hls.min.js"></script>
 <script src="app.js?v=10"></script>
+<script src="videos.js?v=1"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
