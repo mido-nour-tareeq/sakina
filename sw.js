@@ -1,5 +1,5 @@
-const CACHE = 'sakina-v11';
-const CORE = ['./','./index.html','./style.css','./hls.min.js','./amiri-quran.woff2','./app.js?v=9','./manifest.json','./icon-192.png','./icon-512.png'];
+const CACHE = 'sakina-v12';
+const CORE = ['./','./index.html','./style.css','./hls.min.js','./amiri-quran.woff2','./app.js?v=10','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });
