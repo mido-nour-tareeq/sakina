@@ -242,3 +242,5 @@ html,body{background:#000!important;color:#f3f3f3}
 #splash .spsvg{display:none}
 #splash .spin:before{content:'';width:104px;height:104px;border-radius:26px;background:url(icon-512.png) center/cover;border:1px solid #333;display:block}
 #splash .spbar{background:#ffffff26}#splash .spbar i{background:#fff}
+#nt .an{background:transparent!important;color:#e6e6e6!important;border:1px solid #8a8a8a!important}
+#nt:has(.sheet) .dock{display:none}
