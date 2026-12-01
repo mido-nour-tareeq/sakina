@@ -29,7 +29,7 @@ V.forEach(function(g){if(g[0].charAt(0)==='§'){h+='<h2 class="vh2">'+g[0].slice
 h+='<h3 class="vh">'+g[0]+' <small>('+g[1].length+')</small></h3><div class="vgrid">';
 g[1].forEach(function(v,k){h+='<div class="vcard'+(k>=N?' vx':'')+'" data-id="'+v[0]+'"><div class="vth" data-bg="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span class="vplay">▶</span></div><b>'+v[1]+'</b></div>'});
 h+='</div>';if(g[1].length>N)h+='<button class="ghost vmore">عرض الكل ('+g[1].length+')</button>'});
-h+='<h2 class="vh2">فيديوهات تعليمية (من صنعنا)</h2><p class="vnote">فيديوهات عملناها إحنا في سكينة: شخصية مرسومة وصوت شرح بالذكاء الاصطناعي، مش تسجيل لشيخ. للتعليم بس.</p><div class="vown">';
+h+='<h2 class="vh2">فيديوهات تعليمية (من صنعنا)</h2><p class="vnote">فيديوهات عملناها إحنا في سكينة: شخصية مرسومة وصوت شرح بالذكاء الاصطناعي، مش تسجيل لشيخ. للتعليم بس.</p><p class="vwarn">⚠️ الفيديوهات دي عملناها إحنا ولسه ماتراجعتش من عالم أو شيخ. اتأكد من شيخ تثق فيه قبل ما تعتمد عليها أو تشاركها.</p><div class="vown">';
 OWN.forEach(function(v){h+='<div class="vownc"><b>'+v[1]+'</b><video controls playsinline preload="metadata" src="'+v[0]+'"></video><small>صنع سكينة · رسم وصوت بالذكاء الاصطناعي</small></div>'});h+='</div>';
 root.innerHTML=h;
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.style.backgroundImage='url('+t.getAttribute('data-bg')+')';io.unobserve(t)}})},{rootMargin:'300px'}):null;
