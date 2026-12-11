@@ -1,0 +1,7 @@
+# never commit signing material
+android/keystore/
+*.jks
+*.keystore
+*.p12
+release.pw
+*.pepk
